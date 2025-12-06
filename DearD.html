@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Divya</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-bg': '#FFF0F3', 
+                        'brand-card': '#FFFFFF',
+                        'brand-text': '#5A4A4F',
+                        'brand-accent': '#FF8FA3', 
+                        'brand-deep': '#8B4353', 
+                    },
+                    fontFamily: {
+                        'hand': ['Dancing Script', 'cursive'],
+                        'body': ['Nunito', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'wiggle': 'wiggle 2s ease-in-out infinite',
+                        'pop-in': 'popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        popIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.8)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFF0F3;
+            background-image: radial-gradient(#FFC2C2 1px, transparent 1px);
+            background-size: 24px 24px;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 8px 32px rgba(255, 143, 163, 0.15);
+            border-radius: 24px;
+            transition: transform 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* SVG Mascot Specific Animations */
+        .mascot-svg { overflow: visible; width: 100%; height: 100%; pointer-events: none; }
+        
+        /* Interactive Classes */
+        .bear-container { cursor: pointer; position: relative; }
+        .bear-container:active { transform: scale(0.9); transition: transform 0.1s; }
+
+        /* Animation Keyframes for Clicks */
+        @keyframes spinFast { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .click-spin { animation: spinFast 0.6s ease-in-out; }
+
+        @keyframes jelly {
+            0%, 100% { transform: scale(1, 1); }
+            25% { transform: scale(0.9, 1.1); }
+            50% { transform: scale(1.1, 0.9); }
+            75% { transform: scale(0.95, 1.05); }
+        }
+        .click-jelly { animation: jelly 0.5s; }
+
+        /* Flying Kiss Animation */
+        .anim-kiss-heart {
+            transform-box: fill-box;
+            transform-origin: center;
+            animation: kissFlight 2s ease-out infinite;
+            opacity: 0;
+        }
+        @keyframes kissFlight {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 0; }
+            20% { opacity: 1; transform: translate(10px, -10px) scale(1); }
+            100% { transform: translate(40px, -40px) scale(1.5); opacity: 0; }
+        }
+        .hand-move { animation: handBlow 2s infinite; transform-box: fill-box; transform-origin: bottom center; }
+        @keyframes handBlow { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-20deg) translateY(-5px); } }
+
+        /* Hug Animation */
+        .anim-hug-arms { animation: hugSqueeze 2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+        @keyframes hugSqueeze { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.9); } }
+
+        /* Heart Beat */
+        .anim-pulse-heart { animation: heartBeat 1.5s infinite; transform-origin: center; transform-box: fill-box; }
+        @keyframes heartBeat { 0% { transform: scale(1); } 15% { transform: scale(1.15); } 30% { transform: scale(1); } 45% { transform: scale(1.15); } 100% { transform: scale(1); } }
+
+        /* Tears */
+        .anim-tear { animation: tearDrop 1.5s infinite; opacity: 0; }
+        @keyframes tearDrop { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(20px); opacity: 0; } }
+
+        /* Eye Blink */
+        .eye { animation: blink 4s infinite; transform-origin: center; transform-box: fill-box; }
+        @keyframes blink { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(0.1); } }
+
+        /* Scroll Transition */
+        .scroll-hidden { opacity: 0; transform: translateY(60px); transition: all 1s cubic-bezier(0.22, 1, 0.36, 1); }
+        .scroll-visible { opacity: 1; transform: translateY(0); }
+
+        /* Interaction Particles */
+        .click-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: particleFly 1s ease-out forwards;
+            font-size: 1.2rem;
+            z-index: 50;
+        }
+        @keyframes particleFly {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        /* Speech Bubble */
+        .speech-bubble {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 5px 12px;
+            border-radius: 12px;
+            border: 2px solid #FF8FA3;
+            color: #8B4353;
+            font-weight: bold;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            animation: bubblePop 1.5s ease-out forwards;
+            z-index: 60;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px 6px 0;
+            border-style: solid;
+            border-color: #FF8FA3 transparent transparent transparent;
+        }
+        @keyframes bubblePop {
+            0% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+            20% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+            30% { transform: translateX(-50%) scale(1); }
+            80% { opacity: 1; transform: translateX(-50%) translateY(-5px); }
+            100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #FF8FA3; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-brand-text font-body">
+
+    <!-- Nav -->
+    <nav class="fixed top-0 left-0 w-full p-4 z-50 flex justify-between items-center pointer-events-none">
+        <div class="pointer-events-auto bg-white/90 backdrop-blur shadow-sm px-5 py-2 rounded-full cursor-pointer hover:scale-105 transition" onclick="resetView()">
+            <span class="text-brand-accent font-bold"><i class="fa-solid fa-pen-nib mr-2"></i>Edit</span>
+        </div>
+    </nav>
+
+    <!-- INPUT SECTION -->
+    <div id="input-section" class="min-h-screen flex flex-col items-center justify-center p-4 relative z-10">
+        <!-- Hero Bear (Kissing) -->
+        <div class="bear-container w-40 h-40 mb-4 animate-bounce" onclick="triggerBearAction(this)">
+            <svg viewBox="0 0 200 200" class="mascot-svg">
+                <circle cx="100" cy="110" r="70" fill="#FFF" stroke="#E5E5E5" stroke-width="2"/>
+                <path d="M60,60 Q50,30 80,40 L100,50 L120,40 Q150,30 140,60" fill="#FFF" stroke="#E5E5E5" stroke-width="2"/> <!-- Ears -->
+                <circle cx="80" cy="100" r="6" fill="#4A4A4A" class="eye"/>
+                <circle cx="120" cy="100" r="6" fill="#4A4A4A" class="eye"/>
+                <path d="M95,115 Q100,125 105,115" fill="none" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="70" cy="115" r="8" fill="#FFB7C5" opacity="0.6"/>
+                <circle cx="130" cy="115" r="8" fill="#FFB7C5" opacity="0.6"/>
+                <!-- Heart -->
+                <path d="M100,80 L110,70 Q120,60 110,50 Q100,40 100,60 Q100,40 90,50 Q80,60 90,70 Z" fill="#FF4757" class="anim-pulse-heart"/>
+            </svg>
+        </div>
+
+        <h1 class="font-hand text-5xl text-brand-deep mb-2 font-bold text-center">Love Letter for Divya</h1>
+        <p class="text-brand-deep/60 mb-8">Ready to animate your words. Tap the bear above!</p>
+
+        <div class="w-full max-w-3xl glass-card p-2">
+            <textarea id="letter-input" 
+                class="w-full h-80 bg-transparent border-none focus:ring-0 p-6 text-lg leading-relaxed text-brand-text resize-none outline-none"
+                placeholder="Write here..."></textarea>
+        </div>
+
+        <button onclick="generateView()" 
+            class="mt-8 px-10 py-4 bg-brand-accent text-white rounded-full font-bold text-lg shadow-lg hover:bg-brand-deep transition-all transform hover:-translate-y-1">
+            <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> Create Magic
+        </button>
+    </div>
+
+    <!-- PRESENTATION SECTION -->
+    <div id="presentation-section" class="hidden min-h-screen pb-40">
+        <!-- Floating hearts bg -->
+        <div id="hearts-bg" class="fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+
+        <div class="pt-20 pb-10 text-center relative z-10 animate-pop-in">
+            <h1 class="font-hand text-6xl md:text-7xl text-brand-deep cursor-pointer hover:text-brand-accent transition" onclick="confettiExplosion(event)">For My Divya</h1>
+        </div>
+
+        <div id="cards-wrapper" class="max-w-4xl mx-auto px-4 space-y-20 relative z-10">
+            <!-- Cards go here -->
+        </div>
+        
+        <div id="footer-sig" class="text-center mt-32 opacity-0 transition-opacity duration-1000">
+             <i class="fa-solid fa-infinity text-brand-accent text-3xl animate-pulse"></i>
+        </div>
+    </div>
+
+    <script>
+        /* --- BEAR GENERATOR --- */
+        // Returns SVG string for Mochi Bear based on type
+        function getBearSVG(type) {
+            const base = `
+                <!-- Base Body & Ears -->
+                <circle cx="100" cy="120" r="65" fill="#FFFAFA" stroke="#F0E0E6" stroke-width="3"/>
+                <path d="M50,70 Q40,30 70,45" fill="#FFFAFA" stroke="#F0E0E6" stroke-width="3"/>
+                <path d="M150,70 Q160,30 130,45" fill="#FFFAFA" stroke="#F0E0E6" stroke-width="3"/>
+                <circle cx="58" cy="55" r="12" fill="#FFFAFA"/> <!-- Ear Cover L -->
+                <circle cx="142" cy="55" r="12" fill="#FFFAFA"/> <!-- Ear Cover R -->
+            `;
+            
+            const blush = `<circle cx="65" cy="125" r="9" fill="#FFB7C5" opacity="0.5"/><circle cx="135" cy="125" r="9" fill="#FFB7C5" opacity="0.5"/>`;
+            
+            let content = '';
+
+            if (type === 'kiss') {
+                // Flying Kiss
+                content = `
+                    ${base}
+                    <!-- Eyes: Happy Closed -->
+                    <path d="M70,105 Q80,95 90,105" fill="none" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M110,105 Q120,95 130,105" fill="none" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Mouth -->
+                    <circle cx="100" cy="120" r="3" fill="#4A4A4A"/>
+                    ${blush}
+                    <!-- Hand blowing kiss -->
+                    <circle cx="100" cy="130" r="12" fill="#FFFAFA" stroke="#F0E0E6" stroke-width="2" class="hand-move"/>
+                    <!-- Flying Heart -->
+                    <path d="M100,120 L110,110 Q120,100 110,90 Q100,80 100,100 Q100,80 90,90 Q80,100 90,110 Z" fill="#FF4757" class="anim-kiss-heart"/>
+                `;
+            } else if (type === 'hug') {
+                // Big Hug
+                content = `
+                    <!-- Arms open wide -->
+                    <path d="M35,120 Q20,100 45,90" fill="none" stroke="#F0E0E6" stroke-width="8" stroke-linecap="round" class="anim-hug-arms"/> 
+                    <path d="M165,120 Q180,100 155,90" fill="none" stroke="#F0E0E6" stroke-width="8" stroke-linecap="round" class="anim-hug-arms"/>
+                    ${base}
+                    <!-- Face: Happy -->
+                    <circle cx="80" cy="110" r="5" fill="#4A4A4A" class="eye"/>
+                    <circle cx="120" cy="110" r="5" fill="#4A4A4A" class="eye"/>
+                    <path d="M90,130 Q100,140 110,130" fill="none" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+                    ${blush}
+                    <!-- Paws -->
+                    <circle cx="35" cy="100" r="10" fill="#FFFAFA" stroke="#F0E0E6" stroke-width="2" class="anim-hug-arms"/>
+                    <circle cx="165" cy="100" r="10" fill="#FFFAFA" stroke="#F0E0E6" stroke-width="2" class="anim-hug-arms"/>
+                `;
+            } else if (type === 'gift') {
+                // Holding Heart
+                content = `
+                    ${base}
+                    <!-- Face: Adoring -->
+                    <path d="M75,105 L80,110 L85,105 Q90,95 80,95 Q70,95 75,105" fill="#FF8FA3"/> <!-- Heart Eye L -->
+                    <path d="M115,105 L120,110 L125,105 Q130,95 120,95 Q110,95 115,105" fill="#FF8FA3"/> <!-- Heart Eye R -->
+                    <path d="M95,125 Q100,130 105,125" fill="none" stroke="#4A4A4A" stroke-width="3"/>
+                    ${blush}
+                    <!-- Big Heart -->
+                    <path d="M100,165 L125,140 Q145,120 125,100 Q100,80 100,120 Q100,80 75,100 Q55,120 75,140 Z" fill="#FF4757" class="anim-pulse-heart" transform="translate(0, 10)"/>
+                    <!-- Hands holding it -->
+                    <circle cx="70" cy="140" r="10" fill="#FFFAFA" stroke="#F0E0E6" stroke-width="2"/>
+                    <circle cx="130" cy="140" r="10" fill="#FFFAFA" stroke="#F0E0E6" stroke-width="2"/>
+                `;
+            } else if (type === 'cry') {
+                // Happy Tears
+                content = `
+                    ${base}
+                    <!-- Eyes: Closed Happy -->
+                    <path d="M70,110 Q80,100 90,110" fill="none" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+                    <path d="M110,110 Q120,100 130,110" fill="none" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Mouth: Smile -->
+                    <path d="M90,135 Q100,145 110,135" fill="none" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+                    ${blush}
+                    <!-- Tears -->
+                    <circle cx="70" cy="120" r="4" fill="#AEEFFF" class="anim-tear"/>
+                    <circle cx="130" cy="120" r="4" fill="#AEEFFF" class="anim-tear" style="animation-delay: 0.5s"/>
+                    <!-- Hands clasped -->
+                    <path d="M90,160 Q100,150 110,160" fill="none" stroke="#F0E0E6" stroke-width="15" stroke-linecap="round"/>
+                    <circle cx="95" cy="155" r="10" fill="#FFFAFA"/>
+                    <circle cx="105" cy="155" r="10" fill="#FFFAFA"/>
+                `;
+            } else {
+                // Standard Happy / Swaying
+                content = `
+                    ${base}
+                    <circle cx="80" cy="110" r="5" fill="#4A4A4A" class="eye"/>
+                    <circle cx="120" cy="110" r="5" fill="#4A4A4A" class="eye"/>
+                    <path d="M90,130 Q100,145 110,130" fill="none" stroke="#4A4A4A" stroke-width="3" stroke-linecap="round"/>
+                    ${blush}
+                `;
+            }
+
+            return `<svg viewBox="0 0 200 200" class="mascot-svg drop-shadow-lg">${content}</svg>`;
+        }
+
+        /* --- INTERACTIVITY --- */
+
+        function triggerBearAction(element) {
+            // Remove previous animations
+            element.classList.remove('click-spin', 'click-jelly');
+            
+            // Random action: 0=Spin, 1=Jelly, 2=Speech, 3=Particles
+            const action = Math.floor(Math.random() * 4);
+            
+            // 1. Physical Animation
+            if (action === 0) {
+                // Trigger reflow
+                void element.offsetWidth;
+                element.classList.add('click-spin');
+            } else {
+                void element.offsetWidth;
+                element.classList.add('click-jelly');
+            }
+
+            // 2. Extra Effect (Speech or Particles)
+            if (action >= 2) {
+                if (Math.random() > 0.5) {
+                    showSpeech(element);
+                } else {
+                    spawnParticles(element);
+                }
+            }
+        }
+
+        function showSpeech(element) {
+            const phrases = ["Hehe!", "Love u!", "Muah!", "Cutie!", "Hugs?", "Forever!", "xoxo", "Hi!"];
+            const text = phrases[Math.floor(Math.random() * phrases.length)];
+            
+            const bubble = document.createElement('div');
+            bubble.className = 'speech-bubble';
+            bubble.innerText = text;
+            
+            element.appendChild(bubble);
+            
+            // Cleanup
+            setTimeout(() => {
+                if(bubble.parentNode) bubble.parentNode.removeChild(bubble);
+            }, 1500);
+        }
+
+        function spawnParticles(element) {
+            const rect = element.getBoundingClientRect();
+            // We want particles to be relative to the bear container, which is positioned relative
+            // Center of the bear
+            const centerX = element.offsetWidth / 2;
+            const centerY = element.offsetHeight / 2;
+
+            for(let i=0; i<12; i++) {
+                const p = document.createElement('div');
+                p.className = 'click-particle text-brand-accent';
+                p.innerHTML = '<i class="fa-solid fa-heart"></i>';
+                
+                // Random angle
+                const angle = Math.random() * Math.PI * 2;
+                const dist = 60 + Math.random() * 40;
+                
+                // Set CSS variables for movement
+                p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                p.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+                
+                p.style.left = centerX + 'px';
+                p.style.top = centerY + 'px';
+                p.style.color = Math.random() > 0.5 ? '#FF8FA3' : '#FF4757';
+                
+                element.appendChild(p);
+
+                // Cleanup
+                setTimeout(() => {
+                    if(p.parentNode) p.parentNode.removeChild(p);
+                }, 1000);
+            }
+        }
+
+        /* --- APP LOGIC --- */
+        
+        const DEFAULT_TEXT = `My dearest Divya,
+
+I don’t know if words will ever be enough to contain everything I feel for you, but tonight I want to try… because my heart has been full, overflowing with love, gratitude, and a thousand silent emotions that I rarely express aloud.
+
+Divya, you are not just my wife — you are the center of my world, the person whose presence turns ordinary days into something meaningful. There are moments when I quietly watch you, without you even realizing it, and I wonder what I ever did in life to deserve someone as gentle, strong, and beautifully human as you.
+
+I love the way you care for the smallest details… the way you remember things I forget… the way you silently take responsibility for things without ever asking for appreciation. I love how you always push through your toughest days, even when you’re exhausted, and still find a way to smile at me. That smile of yours is the reason my soul knows peace.
+
+You are my comfort when life feels heavy, my strength when I feel weak, and my laughter when the world tries to dull my spirit. You’ve seen me at my worst and yet you choose to love me with a depth I never thought I deserved. Your patience with me, your understanding, your quiet sacrifices — they mean more to me than I’ve ever said.
+
+I want you to know this, Divya: I notice everything.
+Every tired breath.
+Every unspoken worry.
+Every little effort you make for us… for our life together.
+
+And I carry all of it in my heart.
+
+There are times I wonder if I express my love enough, or if you truly feel how important you are to me. So let me say it clearly, without hesitation:
+
+You are my home, Divya.
+My safe place.
+My calm and my chaos.
+My today and every one of my tomorrows.
+
+I want to spend my whole life learning you — understanding your silences, celebrating your victories, wiping your tears before they fall, holding you tightly when the world feels too loud. I want to grow old with you in a way where every wrinkle tells a story of laughter, love, and togetherness.
+
+You deserve a love that holds you gently, that protects your dreams, that respects your heart, and I promise you — every day, I will love you better than the day before. Not with grand gestures always, but with consistency, honesty, softness, and deep loyalty.
+
+Thank you, Divya…
+For standing by me.
+For believing in me.
+For loving me even during the seasons where I was difficult to love.
+For being the woman who completes every corner of my life.
+
+If I had to choose again, in every lifetime…
+In every universe…
+In every version of my story…
+
+I would choose you.
+A thousand times.
+In a thousand ways.
+Without a second thought.
+
+You are my forever, Divya.
+And I love you — deeply, endlessly, in ways I’m still discovering.
+
+Always yours,
+Aravind`;
+
+        document.getElementById('letter-input').value = DEFAULT_TEXT;
+
+        function generateView() {
+            const text = document.getElementById('letter-input').value;
+            if(!text.trim()) return;
+
+            const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim());
+            const container = document.getElementById('cards-wrapper');
+            container.innerHTML = '';
+
+            // Animation Cycle: Kiss -> Hug -> Gift -> Cry -> Random
+            const animTypes = ['kiss', 'hug', 'gift', 'cry', 'standard'];
+
+            paragraphs.forEach((para, idx) => {
+                const isEven = idx % 2 === 0;
+                const bearType = animTypes[idx % animTypes.length];
+                
+                // Create Card Structure
+                const row = document.createElement('div');
+                row.className = `scroll-hidden flex flex-col ${isEven ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-8 md:gap-12`;
+
+                // Bear Element
+                const bearDiv = document.createElement('div');
+                bearDiv.className = `bear-container w-40 h-40 md:w-56 md:h-56 flex-shrink-0`;
+                // Add idle float to container
+                bearDiv.classList.add(idx % 2 === 0 ? 'animate-wiggle' : 'animate-float');
+                bearDiv.innerHTML = getBearSVG(bearType);
+                
+                // Add Interaction
+                bearDiv.setAttribute('onclick', 'triggerBearAction(this)');
+
+                // Text Element
+                const textDiv = document.createElement('div');
+                
+                if (idx === paragraphs.length - 1 && para.length < 100) {
+                    // Signature style
+                    textDiv.className = "text-center w-full";
+                    textDiv.innerHTML = `<h2 class="font-hand text-4xl md:text-5xl text-brand-deep">${para.replace(/\n/g, '<br>')}</h2>`;
+                    bearDiv.innerHTML = getBearSVG('kiss'); // End with a kiss
+                } else {
+                    // Standard Card
+                    textDiv.className = "glass-card p-6 md:p-10 flex-grow relative";
+                    textDiv.innerHTML = `<p class="text-lg md:text-xl leading-loose text-brand-text whitespace-pre-wrap font-medium">${para}</p>`;
+                }
+
+                // Append
+                if (idx === paragraphs.length - 1 && para.length < 100) {
+                     // For signature, maybe stack them
+                     row.classList.remove('md:flex-row', 'md:flex-row-reverse');
+                     row.classList.add('justify-center');
+                     row.appendChild(textDiv);
+                     row.appendChild(bearDiv);
+                } else {
+                    row.appendChild(bearDiv);
+                    row.appendChild(textDiv);
+                }
+                
+                container.appendChild(row);
+            });
+
+            // Transition
+            document.getElementById('input-section').classList.add('hidden');
+            document.getElementById('presentation-section').classList.remove('hidden');
+            window.scrollTo({top:0, behavior:'smooth'});
+
+            // Observers & BG
+            initObserver();
+            initHeartsBG();
+            
+            setTimeout(() => {
+                document.getElementById('footer-sig').style.opacity = '1';
+            }, 1000);
+        }
+
+        function resetView() {
+            document.getElementById('presentation-section').classList.add('hidden');
+            document.getElementById('input-section').classList.remove('hidden');
+        }
+
+        function initObserver() {
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if(e.isIntersecting) {
+                        e.target.classList.add('scroll-visible');
+                        e.target.classList.remove('scroll-hidden');
+                    }
+                });
+            }, {threshold: 0.1, rootMargin: '0px 0px -50px 0px'});
+
+            document.querySelectorAll('.scroll-hidden').forEach(el => obs.observe(el));
+        }
+
+        function initHeartsBG() {
+            const bg = document.getElementById('hearts-bg');
+            bg.innerHTML = '';
+            for(let i=0; i<20; i++) {
+                const h = document.createElement('div');
+                h.innerHTML = '<i class="fa-solid fa-heart"></i>';
+                h.className = 'absolute text-brand-accent/20 text-2xl';
+                h.style.left = Math.random()*100 + '%';
+                h.style.top = '100%';
+                const dur = 10 + Math.random()*10;
+                h.style.animation = `floatBg ${dur}s linear infinite`;
+                h.style.animationDelay = Math.random()*10 + 's';
+                bg.appendChild(h);
+            }
+        }
+
+        // Add bg animation keyframe
+        const sheet = document.createElement('style');
+        sheet.innerHTML = `
+            @keyframes floatBg {
+                0% { transform: translateY(0) rotate(0); opacity: 0; }
+                10% { opacity: 0.4; }
+                100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(sheet);
+
+    </script>
+</body>
+</html>
